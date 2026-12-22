@@ -87,6 +87,7 @@ namespace HaiDaoChuan.Transport
             // 只接受单个 Windows 文件名，禁止设备名、备用数据流和可隐藏后缀的方向控制符。
             if (string.IsNullOrWhiteSpace(name) || name.Length > 255 ||
                 name.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0 ||
+                name.IndexOfAny("<>:\"/\\|?*".ToCharArray()) >= 0 ||
                 name.Any(c => char.GetUnicodeCategory(c) == UnicodeCategory.Format || char.IsControl(c)) ||
                 name.EndsWith(" ", StringComparison.Ordinal) || name.EndsWith(".", StringComparison.Ordinal) ||
                 name.StartsWith(".linchuan-", StringComparison.OrdinalIgnoreCase) ||

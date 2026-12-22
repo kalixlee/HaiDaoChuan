@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../Core/HaiDaoChuan.Core.csproj" />
+    <PackageReference Include="Avalonia" Version="$(AvaloniaVersion)" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="$(AvaloniaVersion)" />
+    <AvaloniaResource Include="../../src/Assets/lucide.ttf" Link="Assets/lucide.ttf" />
+    <AvaloniaResource Include="../../src/Assets/App.ico" Link="Assets/App.ico" />
+    <None Include="../../src/Assets/LICENSE" Link="Lucide-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

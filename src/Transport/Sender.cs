@@ -47,7 +47,7 @@ namespace HaiDaoChuan.Transport
                     Connect(target.Address, port, target.Fingerprint, token, (peer, reader, writer) =>
                     {
                         writer.Write((byte)Command.Offer);
-                        Protocol.WriteText(writer, Environment.MachineName);
+                        Protocol.WriteText(writer, Lan.DeviceName);
                         Protocol.WriteText(writer, name);
                         writer.Write(file.Length);
                         Protocol.WriteText(writer, hash);

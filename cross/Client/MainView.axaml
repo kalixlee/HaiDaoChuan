@@ -1,0 +1,202 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:core="using:HaiDaoChuan"
+             xmlns:net="using:HaiDaoChuan.Transport"
+             x:Class="HaiDaoChuan.Client.MainView" Background="White" Foreground="#19313C"
+             FontSize="14" x:CompileBindings="True">
+  <Grid>
+    <Grid x:Name="Workspace" RowDefinitions="Auto,Auto,*,Auto">
+      <Border BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1" Padding="18,13">
+        <Grid ColumnDefinitions="Auto,*,Auto">
+          <Border Background="{StaticResource Green}" Width="38" Height="38" CornerRadius="8">
+            <Viewbox Width="26" Height="26">
+              <Canvas Width="180" Height="164">
+                <Path Fill="#80ECDD" Data="M60,97 L167,10 L76,147 Z"/>
+                <Path Fill="White" Data="M0,74 L174,0 L60,98 Z M75,108 L174,0 L131,158 Z"/>
+              </Canvas>
+            </Viewbox>
+          </Border>
+          <StackPanel Grid.Column="1" Margin="11,0,5,0" VerticalAlignment="Center">
+            <TextBlock Text="海盗传" FontSize="20" FontWeight="Bold"/>
+            <TextBlock x:Name="Release" Classes="muted" FontSize="12" TextTrimming="CharacterEllipsis"/>
+          </StackPanel>
+          <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Spacing="7">
+            <Ellipse x:Name="Dot" Width="8" Height="8" Fill="#93A5AD"/>
+            <TextBlock x:Name="Network" Classes="muted" Text="准备中" VerticalAlignment="Center"/>
+          </StackPanel>
+        </Grid>
+      </Border>
+      <Grid Grid.Row="1" x:Name="Tabs" ColumnDefinitions="*,*" ColumnSpacing="6" IsVisible="False" Margin="14,10,14,0">
+        <Button x:Name="DevicesTab" Click="ShowPeers" HorizontalAlignment="Stretch" Content="设备"/>
+        <Button x:Name="FilesTab" Grid.Column="1" Click="ShowFiles" HorizontalAlignment="Stretch" Content="文件传输"/>
+      </Grid>
+      <Grid Grid.Row="2" x:Name="Panes" ColumnDefinitions="264,*">
+        <Border x:Name="Devices" Background="#F3F7F8" Padding="16,18,16,15">
+          <Grid RowDefinitions="Auto,Auto,*,Auto">
+            <StackPanel Margin="6,0,6,8" Spacing="5">
+              <TextBlock Classes="muted" Text="本机"/>
+              <TextBlock x:Name="Machine" FontSize="16" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+              <ScrollViewer MaxHeight="78">
+                <TextBlock x:Name="Addresses" Classes="muted" FontSize="14" TextWrapping="Wrap"/>
+              </ScrollViewer>
+            </StackPanel>
+            <Border Grid.Row="1" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="6,6,0,4">
+              <DockPanel>
+                <Button DockPanel.Dock="Right" Classes="tool" ToolTip.Tip="刷新设备" Click="Refresh">
+                  <TextBlock Classes="icon" Text="&#xe148;"/>
+                </Button>
+                <TextBlock x:Name="DeviceCount" Classes="section" FontSize="15" Text="在线设备"/>
+              </DockPanel>
+            </Border>
+            <ListBox x:Name="PeerList" Grid.Row="2" SelectionChanged="SelectPeer">
+              <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="net:Peer">
+                  <Grid ColumnDefinitions="30,*" Margin="10,8">
+                    <TextBlock Classes="icon" HorizontalAlignment="Left" FontSize="20" Text="&#xe120;"/>
+                    <StackPanel Grid.Column="1" Spacing="3">
+                      <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" FontWeight="SemiBold"/>
+                      <TextBlock Text="{Binding Address}" Classes="muted"/>
+                    </StackPanel>
+                  </Grid>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+            <StackPanel Grid.Row="2" x:Name="EmptyPeers" HorizontalAlignment="Center" VerticalAlignment="Center"
+                        Spacing="12" IsHitTestVisible="False">
+              <TextBlock Classes="icon" Text="&#xe49b;" FontSize="36" Foreground="#9AAFBB"/>
+              <TextBlock Text="暂无在线设备" Classes="muted"/>
+            </StackPanel>
+            <Button Grid.Row="3" Margin="0,10,0,0" HorizontalAlignment="Stretch" Click="AddByIp">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock Classes="icon" Text="&#xe140;"/>
+                <TextBlock Text="通过 IP 连接" VerticalAlignment="Center"/>
+              </StackPanel>
+            </Button>
+          </Grid>
+        </Border>
+        <Grid Grid.Column="1" x:Name="Transfers" Margin="24,15,24,0"
+              RowDefinitions="Auto,0.8*,Auto,Auto,1.2*,Auto">
+          <DockPanel Margin="0,0,0,10">
+            <Button x:Name="OpenFolderButton" DockPanel.Dock="Right" Classes="tool" ToolTip.Tip="打开接收文件夹" Click="OpenFolder">
+              <TextBlock Classes="icon" Text="&#xe246;" FontSize="20"/>
+            </Button>
+            <Button x:Name="AddButton" DockPanel.Dock="Right" Classes="tool" ToolTip.Tip="添加文件" Click="Choose" IsVisible="False">
+              <TextBlock Classes="icon" Text="&#xe140;"/>
+            </Button>
+            <TextBlock x:Name="BasketTitle" Classes="section" Text="发送文件"/>
+          </DockPanel>
+          <Grid Grid.Row="1" MinHeight="74" x:Name="DropTarget" DragDrop.AllowDrop="True">
+            <Button x:Name="SelectFiles" Click="Choose" Background="#F0FAF7" BorderBrush="#9BCFC5"
+                    HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+              <StackPanel Spacing="7">
+                <TextBlock Classes="icon" Text="&#xe246;" Foreground="{StaticResource Green}" FontSize="30"/>
+                <TextBlock x:Name="PickLabel" Foreground="{StaticResource Green}" FontWeight="SemiBold" Text="选择或拖放文件"/>
+              </StackPanel>
+            </Button>
+            <ListBox x:Name="Basket" IsVisible="False">
+              <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="core:StagedFile">
+                  <Grid ColumnDefinitions="27,*,Auto,Auto">
+                    <TextBlock Classes="icon" Text="{Binding Symbol}" Foreground="{StaticResource Green}"/>
+                    <TextBlock Grid.Column="1" Margin="5,0" Text="{Binding Name}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="2" Text="{Binding Size}" VerticalAlignment="Center" Classes="muted"/>
+                    <Button Grid.Column="3" Classes="tool" Click="Unstage" ToolTip.Tip="移除文件">
+                      <TextBlock Classes="icon" Text="&#xe1b1;"/>
+                    </Button>
+                  </Grid>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+          </Grid>
+          <Grid Grid.Row="2" ColumnDefinitions="*,Auto" Margin="0,13,0,15" ColumnSpacing="10">
+            <Button HorizontalAlignment="Stretch" Click="ChoosePeer" HorizontalContentAlignment="Stretch" Padding="10,4">
+              <Grid ColumnDefinitions="22,*,19">
+                <TextBlock Classes="icon" Text="&#xe120;"/>
+                <TextBlock Grid.Column="1" x:Name="Target" Margin="6,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Text="选择接收设备"/>
+                <TextBlock Grid.Column="2" Classes="icon" Text="&#xe071;" FontSize="14"/>
+              </Grid>
+            </Button>
+            <Button Grid.Column="1" x:Name="SendButton" Classes="primary" Padding="15,6" Click="Send" IsEnabled="False">
+              <StackPanel Orientation="Horizontal" Spacing="7">
+                <TextBlock Classes="icon" Text="&#xe155;" FontSize="16"/>
+                <TextBlock Text="发送" VerticalAlignment="Center"/>
+              </StackPanel>
+            </Button>
+          </Grid>
+          <Border Grid.Row="3" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="0,12,0,6">
+            <TextBlock Classes="section" Text="传输记录"/>
+          </Border>
+          <ListBox Grid.Row="4" x:Name="History">
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="core:Job">
+                <Border BorderBrush="#E7EDEF" BorderThickness="0,0,0,1" Padding="2,7">
+                  <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="3">
+                    <Grid ColumnDefinitions="23,*" ColumnSpacing="5">
+                      <TextBlock Classes="icon" Text="{Binding Icon}" Foreground="{StaticResource Green}"/>
+                      <TextBlock Grid.Column="1" FontWeight="SemiBold" Text="{Binding FileName}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Tooltip}"/>
+                    </Grid>
+                    <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding Source}" TextTrimming="CharacterEllipsis" Classes="muted"/>
+                    <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal" Grid.RowSpan="1" VerticalAlignment="Center">
+                      <Button Classes="tool" MinHeight="30" Height="30" IsVisible="{Binding Active}" Click="Pause" ToolTip.Tip="暂停">
+                        <TextBlock Classes="icon" Text="&#xe131;"/>
+                      </Button>
+                      <Button Classes="tool" MinHeight="30" Height="30" IsVisible="{Binding CanContinue}" Click="Resume" ToolTip.Tip="继续发送">
+                        <TextBlock Classes="icon" Text="&#xe13f;" Foreground="{StaticResource Green}"/>
+                      </Button>
+                      <Button Classes="tool" MinHeight="30" Height="30" IsVisible="{Binding CanExport}" Click="Export" ToolTip.Tip="另存到其他位置">
+                        <TextBlock Classes="icon" Text="&#xe0b6;"/>
+                      </Button>
+                      <Button Classes="tool" MinHeight="30" Height="30" IsVisible="{Binding CanDismiss}" Click="Dismiss" ToolTip.Tip="移除记录">
+                        <TextBlock Classes="icon" Text="&#xe1b1;" FontSize="16"/>
+                      </Button>
+                    </StackPanel>
+                    <Grid Grid.Row="2" Grid.ColumnSpan="2" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="9">
+                      <TextBlock Text="{Binding Size}" Classes="muted"/>
+                      <TextBlock Grid.Column="1" Text="{Binding StateText}" ToolTip.Tip="{Binding StateText}" TextTrimming="CharacterEllipsis" Foreground="{StaticResource Green}" FontSize="13"/>
+                      <TextBlock Grid.Column="2" Text="{Binding Extra}" Classes="muted"/>
+                    </Grid>
+                    <ProgressBar Grid.Row="3" Grid.ColumnSpan="2" Height="4" Minimum="0" Maximum="100"
+                                 IsVisible="{Binding HasBar}" Value="{Binding Percent,Mode=OneWay}" Foreground="{StaticResource Green}"/>
+                  </Grid>
+                </Border>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+          <StackPanel Grid.Row="4" x:Name="EmptyHistory" Spacing="10" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False">
+            <TextBlock Classes="icon" FontSize="32" Foreground="#9AAFBB" Text="&#xe0fa;"/>
+            <TextBlock Classes="muted" Text="暂无传输记录"/>
+          </StackPanel>
+          <Border Grid.Row="5" x:Name="FolderBar" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="0,3">
+            <DockPanel>
+              <Button DockPanel.Dock="Right" Classes="tool" Click="PickFolder" ToolTip.Tip="更改接收目录">
+                <TextBlock Classes="icon" Text="&#xe334;"/>
+              </Button>
+              <TextBlock Text="接收目录" VerticalAlignment="Center" Classes="muted" Margin="0,0,10,0"/>
+              <TextBlock x:Name="FolderLabel" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Classes="muted"/>
+            </DockPanel>
+          </Border>
+        </Grid>
+      </Grid>
+      <Border Grid.Row="3" Background="#E6F4F2" x:Name="Notice" IsVisible="False" Padding="16,10">
+        <TextBlock TextWrapping="Wrap" x:Name="NoticeText" Foreground="#144E4D"/>
+      </Border>
+    </Grid>
+    <Border x:Name="Overlay" IsVisible="False" Background="#660A2832" Padding="14">
+      <Border Background="White" CornerRadius="8" MaxWidth="410" VerticalAlignment="Center" Padding="22">
+        <ScrollViewer>
+          <StackPanel Spacing="14">
+            <TextBlock Classes="section" x:Name="PromptTitle"/>
+            <TextBlock x:Name="PromptBody" TextWrapping="Wrap" Classes="muted"/>
+            <TextBox x:Name="Ip" PlaceholderText="192.168.1.100" MaxLength="15" KeyDown="IpKey"/>
+            <TextBlock x:Name="PromptFile" FontWeight="SemiBold" TextWrapping="Wrap"/>
+            <TextBlock x:Name="PromptDetail" Foreground="{StaticResource Green}" TextWrapping="Wrap"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+              <Button x:Name="CancelButton" Width="84" Click="Cancel"/>
+              <Button x:Name="ConfirmButton" Classes="primary" Width="104" Click="Confirm"/>
+            </StackPanel>
+          </StackPanel>
+        </ScrollViewer>
+      </Border>
+    </Border>
+  </Grid>
+</UserControl>

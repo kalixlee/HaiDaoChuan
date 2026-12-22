@@ -12,7 +12,7 @@ using System.Xml.Serialization;
 
 namespace HaiDaoChuan
 {
-    internal static class Display
+    public static class Display
     {
         private static readonly string[] Units = { "B", "KB", "MB", "GB", "TB", "PB", "EB" };
         public static string Bytes(long bytes)
@@ -125,6 +125,10 @@ namespace HaiDaoChuan
         [XmlIgnore] public bool Active => Status <= JobStatus.Verifying;
         [XmlIgnore] public bool CanContinue => !Receiving && (Status == JobStatus.Paused || Status == JobStatus.Failed);
         [XmlIgnore] public bool Completed => Status == JobStatus.Done;
+#if NET
+        [XmlIgnore] public bool CanExport => Completed && Receiving;
+        [XmlIgnore] public bool CanDismiss => !Active && !(OperatingSystem.IsAndroid() && CanExport);
+#endif
         [XmlIgnore] public bool Removable => !Active && !Completed;
         [XmlIgnore] public bool HasBar => Active || Status == JobStatus.Paused || Status == JobStatus.Interrupted;
         [XmlIgnore] public string Icon => Receiving ? "\ue047" : "\ue051";

@@ -98,7 +98,7 @@ namespace HaiDaoChuan.Transport
                 using (var writer = new BinaryWriter(tls, Protocol.Utf8, true))
                 {
                     writer.Write(Protocol.Magic);
-                    Protocol.WriteText(writer, Environment.MachineName);
+                    Protocol.WriteText(writer, Lan.DeviceName);
                     if ((Command)reader.ReadByte() != Command.Offer) return;
                     var offer = new Incoming
                     {
@@ -183,8 +183,8 @@ namespace HaiDaoChuan.Transport
                 if (file.Length > offer.Length) file.SetLength(0);
                 var offset = file.Length;
                 var root = Path.GetPathRoot(offer.Folder);
-                if (root.Length >= 2 && root[1] == ':' &&
-                    new DriveInfo(root).AvailableFreeSpace < offer.Length - offset)
+                var drive = root == "/" ? offer.Folder : root.Length >= 2 && root[1] == ':' ? root : null;
+                if (drive != null && new DriveInfo(drive).AvailableFreeSpace < offer.Length - offset)
                     throw new TransferException("剩余磁盘空间不足。");
                 file.Position = offset;
                 writer.Write((byte)Reply.Accept);

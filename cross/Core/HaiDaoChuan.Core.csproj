@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <Compile Include="../../src/Models.cs" Link="Models.cs" />
+    <Compile Include="../../src/Transport/*.cs" Exclude="../../src/Transport/Identity.cs" Link="Transport/%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

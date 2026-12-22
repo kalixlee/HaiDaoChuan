@@ -21,7 +21,13 @@ namespace HaiDaoChuan.Transport
         {
             Address = item.Address;
             HasGateway = gateway;
+#if NET
+            var prefix = item.PrefixLength;
+            _mask = Enumerable.Range(0, 4).Select(i =>
+                (byte)(255 << Math.Clamp(8 * (i + 1) - prefix, 0, 8))).ToArray();
+#else
             _mask = item.IPv4Mask.GetAddressBytes();
+#endif
             var bytes = Address.GetAddressBytes();
             for (var i = 0; i < bytes.Length; i++) bytes[i] |= (byte)~_mask[i];
             Broadcast = new IPAddress(bytes);
@@ -40,6 +46,21 @@ namespace HaiDaoChuan.Transport
 
     public static class Lan
     {
+        public static string DeviceName { get; private set; } =
+#if NET
+            OperatingSystem.IsAndroid() ? "Android" :
+#endif
+            NormalizeName(Environment.MachineName);
+
+        public static void SetDeviceName(string value) => DeviceName = NormalizeName(value);
+
+        private static string NormalizeName(string value)
+        {
+            var name = new string((value ?? "").Take(63).Select(c =>
+                char.IsLetterOrDigit(c) || c == '-' || c == '_' || c == '.' ? c : '-').ToArray()).Trim('-');
+            return name.Length == 0 ? "HaiDaoChuan" : name;
+        }
+
         public static LanAddress[] Interfaces()
         {
             var list = new List<LanAddress>();
@@ -51,11 +72,20 @@ namespace HaiDaoChuan.Transport
                 try
                 {
                     var info = adapter.GetIPProperties();
-                    var gateway = info.GatewayAddresses.Any(x => x.Address.AddressFamily == AddressFamily.InterNetwork);
+                    var gateway = false;
+#if NET
+                    if (!OperatingSystem.IsAndroid() && (OperatingSystem.IsWindows() || OperatingSystem.IsLinux() || OperatingSystem.IsMacOS()))
+#endif
+                        gateway = info.GatewayAddresses.Any(x => x.Address.AddressFamily == AddressFamily.InterNetwork);
                     foreach (var item in info.UnicastAddresses)
                     {
                         if (item.Address.AddressFamily == AddressFamily.InterNetwork && !IPAddress.IsLoopback(item.Address)
-                            && !item.Address.Equals(IPAddress.Any) && item.IPv4Mask != null)
+                            && !item.Address.Equals(IPAddress.Any)
+#if NET
+                            && item.PrefixLength > 0)
+#else
+                            && item.IPv4Mask != null)
+#endif
                             list.Add(new LanAddress(item, gateway));
                     }
                 }
