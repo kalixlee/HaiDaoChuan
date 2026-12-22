@@ -15,6 +15,7 @@ function Publish-Desktop([string]$Runtime, [string]$Destination) {
 function Write-Archive([string]$Directory, [string]$Target) {
     $base = Split-Path $Directory
     $null = [IO.Directory]::CreateDirectory((Split-Path $Target))
+    $gzip = $tar = $null
     $stream = [IO.File]::Create($Target)
     try {
         $gzip = [IO.Compression.GZipStream]::new($stream, [IO.Compression.CompressionLevel]::Optimal)
@@ -30,8 +31,8 @@ function Write-Archive([string]$Directory, [string]$Target) {
             } finally { $inputFile.Dispose() }
         }
     } finally {
-        $tar?.Dispose()
-        $gzip?.Dispose()
+        if ($tar) { $tar.Dispose() }
+        if ($gzip) { $gzip.Dispose() }
         $stream.Dispose()
     }
     Get-Item -LiteralPath $Target | Select-Object FullName, Length
