@@ -1,0 +1,8 @@
+.build/
+.wix/
+.vs/
+bin/
+obj/
+dist/
+*.user
+*.wixpdb

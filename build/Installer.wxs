@@ -1,0 +1,44 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+  <Package Name="$(var.ProductName)" Manufacturer="$(var.Author)" Version="$(var.ProductVersion)" Language="2052" Codepage="936"
+           UpgradeCode="642E2C24-F29E-49DA-A81E-E361F4D8CC52" Scope="perUser" Compressed="yes" InstallerVersion="500">
+    <SummaryInformation Description="$(var.ProductName)局域网文件传输" Manufacturer="$(var.Author)" Codepage="936"/>
+    <MajorUpgrade DowngradeErrorMessage="本机已经安装更高版本的$(var.ProductName)。" />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high"/>
+    <Icon Id="HaiDaoChuan.ico" SourceFile="src\Assets\App.ico" />
+    <Property Id="ARPPRODUCTICON" Value="HaiDaoChuan.ico"/>
+    <Property Id="NETFRAMEWORKRELEASE">
+      <RegistrySearch Id="NetRelease" Root="HKLM" Key="SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full"
+                      Name="Release" Type="raw" Bitness="always32"/>
+    </Property>
+    <Launch Condition='Installed OR (NETFRAMEWORKRELEASE AND NETFRAMEWORKRELEASE &gt;= "#528040")'
+            Message="$(var.ProductName)需要 .NET Framework 4.8 或更高版本，请安装后重试。"/>
+
+    <StandardDirectory Id="DesktopFolder"/>
+    <StandardDirectory Id="ProgramMenuFolder"/>
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="INSTALLFOLDER" Name="HaiDaoChuan">
+        <Component Id="Client" Guid="611ECE1E-F818-446B-9BAD-9CF4948C0513">
+          <File Id="AppExe" Source="$(var.AppExe)" />
+          <File Id="AppConfig" Source="$(var.AppExe).config" />
+          <File Id="LucideLicense" Name="Lucide-LICENSE.txt" Source="src\Assets\LICENSE" />
+          <RegistryValue Root="HKCU" Key="Software\HaiDaoChuan" Name="Version" Value="[ProductVersion]"
+                         Type="string" KeyPath="yes"/>
+          <Shortcut Id="MenuShortcut" Directory="ProgramMenuFolder" Name="$(var.ProductName)" Description="$(var.ProductName)局域网文件传输"
+                    Target="[#AppExe]" WorkingDirectory="INSTALLFOLDER" Icon="HaiDaoChuan.ico" />
+          <Shortcut Id="DesktopShortcut" Directory="DesktopFolder" Name="$(var.ProductName)" Description="$(var.ProductName)局域网文件传输"
+                    Target="[#AppExe]" WorkingDirectory="INSTALLFOLDER" Icon="HaiDaoChuan.ico" />
+          <RemoveFolder Id="RemoveApp" Directory="INSTALLFOLDER" On="uninstall"/>
+        </Component>
+      </Directory>
+    </StandardDirectory>
+    <Feature Id="Main" Title="$(var.ProductName)" Level="1">
+      <ComponentRef Id="Client"/>
+    </Feature>
+    <ui:WixUI Id="WixUI_InstallDir" InstallDirectory="INSTALLFOLDER"/>
+    <UI>
+      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="InstallDirDlg" Condition="NOT Installed" Order="90"/>
+      <Publish Dialog="InstallDirDlg" Control="Back" Event="NewDialog" Value="WelcomeDlg" Order="90"/>
+    </UI>
+  </Package>
+</Wix>
