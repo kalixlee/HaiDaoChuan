@@ -1,14 +1,29 @@
-# 海盗传
+# 海盗传 · Linux
 
-版本：1.0.1 · 著作者：Felix.Lee
+版本：1.1.0 · 著作者：Felix.Lee
 
-用于可信局域网的 Windows 文件传输工具。两台电脑都安装同一个 `dist\海盗传-1.0.1.msi`，使用各自的桌面快捷方式启动。需要 .NET Framework 4.8 或更新版本。安装范围为当前 Windows 用户。
+`linux` 分支使用 C#、.NET 10 和 Avalonia。桌面入口位于 `cross/Desktop`，界面与传输核心位于 `cross/Client` 和 `cross/Core`。`src` 中保留了与 Windows 1.0.1 共用的协议及原 Windows 工程。其他分支：`main`（Windows）、`macos`、`android`。
+
+## 安装
+
+以下两种 x64 包都自带 .NET 运行时，任选其一。在 Debian、Ubuntu 桌面系统上，进入下载目录执行：
+
+```sh
+sudo apt install ./海盗传-1.1.0-amd64.deb
+```
+
+从应用菜单启动“海盗传”。其他兼容 glibc 的桌面系统可解压运行，需有 X11 或 XWayland、OpenGL、Fontconfig、中文字体、ICU 与 OpenSSL 3。
+
+```sh
+tar -xzf 海盗传-1.1.0-linux-x64.tar.gz
+./HaiDaoChuan/HaiDaoChuan
+```
 
 ## 收发文件
 
 1. 左侧显示本机计算机名、可用 IPv4 地址和在线设备。选中目标电脑，核对名称和 IP；也可以用“通过 IP 连接”输入对方显示的局域网地址。
 2. 点击中间的文件区选择文件，或直接拖入文件。多选时按队列逐个发送。点击“发送”后，接收方逐个核对并确认。
-3. 首次使用默认保存到 `%USERPROFILE%\Downloads\海盗传`，从旧版升级会保留原来的接收目录。底部文件夹设置按钮可更改位置。已有同名文件会保留，新文件加序号。清除已完成记录不会删除文件。
+3. 默认保存到 `~/Downloads/海盗传`。底部文件夹设置按钮可更改位置。已有同名文件会保留，新文件加序号。清除已完成记录不会删除文件。
 
 ## 断点续传
 
@@ -18,10 +33,10 @@
 
 ## 连接问题
 
-- 自动发现使用 UDP `42861`，手动连接和传输使用 TCP `42861`。若 Windows 防火墙提示，只在可信的专用网络中允许海盗传。程序不会主动修改防火墙。
+- 自动发现使用 UDP `42861`，手动连接和传输使用 TCP `42861`。仅在可信局域网中允许连接，程序不会主动修改防火墙。
 - 设备搜不到时，可刷新列表或直接输入对方的 IPv4。若直连也失败，检查对方软件是否已打开、端口是否可用、无线接入点是否隔离了终端。
 - 文件走 TLS 加密连接，发送时会核对目标设备的证书指纹。初次发现和对方报告的计算机名不是经过认证的身份，请只接收可信来源的文件。两端均须运行海盗传，不与其他传输工具互通。
 
 ## 构建
 
-Windows 上安装 .NET SDK、.NET Framework 4.8 开发包和 PowerShell 7。项目根目录执行 `pwsh -File .\build\Package.ps1`。首次打包需联网获取 WiX 5.0.2 及界面扩展。客户端内嵌 Lucide 图标字体，许可见 `src\Assets\LICENSE`。
+安装 .NET 10 或更高版本的 SDK、PowerShell 7.3 或更高版本。Linux 打包还需 `binutils` 中的 `ar`，Windows 使用系统的 `tar.exe`。根目录执行 `pwsh -File ./build/PackageLinux.ps1`，产物位于 `dist/`。可加 `-Arch arm64` 交叉构建 ARM64 版本。Lucide 图标许可见 `src/Assets/LICENSE`。

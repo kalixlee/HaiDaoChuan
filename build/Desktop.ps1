@@ -12,16 +12,27 @@ function Publish-Desktop([string]$Runtime, [string]$Destination) {
 }
 
 # 从 Windows 交叉构建时同样写入 Unix 可执行权限。
-function Write-Archive([string]$Directory, [string]$Target) {
-    $base = Split-Path $Directory
+function Write-Archive([string]$Directory, [string]$Target, [switch]$ContentsOnly) {
+    $base = if ($ContentsOnly) { $Directory } else { Split-Path $Directory }
     $null = [IO.Directory]::CreateDirectory((Split-Path $Target))
+    $gzip = $tar = $null
     $stream = [IO.File]::Create($Target)
     try {
         $gzip = [IO.Compression.GZipStream]::new($stream, [IO.Compression.CompressionLevel]::Optimal)
         $tar = [System.Formats.Tar.TarWriter]::new($gzip)
+        $folders = @(
+            if (!$ContentsOnly) { Get-Item -LiteralPath $Directory }
+            Get-ChildItem -LiteralPath $Directory -Recurse -Directory -Force
+        )
+        foreach ($folder in $folders) {
+            $name = [IO.Path]::GetRelativePath($base, $folder.FullName).Replace('\', '/') + '/'
+            $entry = [System.Formats.Tar.GnuTarEntry]::new([System.Formats.Tar.TarEntryType]::Directory, $name)
+            $entry.Mode = [IO.UnixFileMode]493
+            $tar.WriteEntry($entry)
+        }
         foreach ($file in Get-ChildItem -LiteralPath $Directory -Recurse -File -Force) {
             $name = [IO.Path]::GetRelativePath($base, $file.FullName).Replace('\', '/')
-            $entry = [System.Formats.Tar.PaxTarEntry]::new([System.Formats.Tar.TarEntryType]::RegularFile, $name)
+            $entry = [System.Formats.Tar.GnuTarEntry]::new([System.Formats.Tar.TarEntryType]::RegularFile, $name)
             $entry.Mode = [IO.UnixFileMode]$(if ($file.Name -eq 'HaiDaoChuan' -or $file.Extension -in '.so','.dylib') { 493 } else { 420 })
             $inputFile = $file.OpenRead()
             try {
@@ -30,8 +41,8 @@ function Write-Archive([string]$Directory, [string]$Target) {
             } finally { $inputFile.Dispose() }
         }
     } finally {
-        $tar?.Dispose()
-        $gzip?.Dispose()
+        if ($tar) { $tar.Dispose() }
+        if ($gzip) { $gzip.Dispose() }
         $stream.Dispose()
     }
     Get-Item -LiteralPath $Target | Select-Object FullName, Length
