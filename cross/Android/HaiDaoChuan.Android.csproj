@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0-android</TargetFramework>
+    <RootNamespace>HaiDaoChuan.Mobile</RootNamespace>
+    <OutputType>Exe</OutputType>
+    <ApplicationId>io.github.kalixlee.haidaochuan</ApplicationId>
+    <ApplicationTitle>海盗传</ApplicationTitle>
+    <ApplicationDisplayVersion>$(Version)</ApplicationDisplayVersion>
+    <ApplicationVersion>10100</ApplicationVersion>
+    <SupportedOSPlatformVersion>26</SupportedOSPlatformVersion>
+    <RuntimeIdentifiers>android-arm64;android-x64</RuntimeIdentifiers>
+    <AndroidPackageFormats>apk</AndroidPackageFormats>
+    <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
+    <PublishTrimmed>false</PublishTrimmed>
+    <PublishReadyToRun>false</PublishReadyToRun>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Client/HaiDaoChuan.Client.csproj" />
+    <PackageReference Include="Avalonia.Android" Version="$(AvaloniaVersion)" />
+    <AndroidAsset Include="../../src/Assets/LICENSE" Link="Lucide-LICENSE.txt" />
+  </ItemGroup>
+</Project>
