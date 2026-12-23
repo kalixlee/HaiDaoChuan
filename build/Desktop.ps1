@@ -9,6 +9,13 @@ function Publish-Desktop([string]$Runtime, [string]$Destination) {
     if ($LASTEXITCODE -or !(Test-Path -LiteralPath "$Destination/HaiDaoChuan")) {
         throw "构建 $Runtime 失败。"
     }
+    $config = Get-Content -LiteralPath "$Destination/HaiDaoChuan.runtimeconfig.json" -Raw | ConvertFrom-Json
+    if ('Microsoft.NETCore.App' -notin $config.runtimeOptions.includedFrameworks.name) {
+        throw "$Runtime 未包含 .NET 运行时。"
+    }
+    foreach ($lib in 'libcoreclr.so','libhostfxr.so','libSkiaSharp.so','libHarfBuzzSharp.so') {
+        if (!(Test-Path -LiteralPath "$Destination/$lib" -PathType Leaf)) { throw "$Runtime 缺少 $lib。" }
+    }
 }
 
 # 从 Windows 交叉构建时同样写入 Unix 可执行权限。
