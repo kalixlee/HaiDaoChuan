@@ -37,6 +37,7 @@ public sealed class MainActivity : AvaloniaMainActivity
 
     protected override void OnCreate(Bundle savedInstanceState)
     {
+        MainView.AndroidUpdates = Path.Combine(FilesDir.AbsolutePath, "HaiDaoChuanUpdates");
         MainView.NetworkAllowed = IsAllowed;
         base.OnCreate(savedInstanceState);
         if (OperatingSystem.IsAndroidVersionAtLeast(37) && !IsAllowed && savedInstanceState == null)
@@ -46,7 +47,31 @@ public sealed class MainActivity : AvaloniaMainActivity
     protected override void OnResume()
     {
         base.OnResume();
+        MainView.AndroidInstall = InstallUpdate;
         EnableNetwork();
+    }
+
+    protected override void OnPause()
+    {
+        MainView.AndroidInstall = null;
+        base.OnPause();
+    }
+
+    private void InstallUpdate(string path)
+    {
+        if (!PackageManager.CanRequestPackageInstalls())
+        {
+            StartActivity(new Intent(Android.Provider.Settings.ActionManageUnknownAppSources,
+                Android.Net.Uri.Parse("package:" + PackageName)));
+            throw new TransferException("系统尚未允许安装更新。授权后请再次点击安装。");
+        }
+        using var file = new Java.IO.File(path);
+        var uri = AndroidX.Core.Content.FileProvider.GetUriForFile(this, PackageName + ".updates", file);
+        var intent = new Intent(Intent.ActionView);
+        intent.SetDataAndType(uri, "application/vnd.android.package-archive");
+        intent.AddFlags(ActivityFlags.GrantReadUriPermission);
+        StartActivity(intent);
+        Finish();
     }
 
     public override void OnRequestPermissionsResult(int requestCode, string[] permissions, Permission[] grantResults)

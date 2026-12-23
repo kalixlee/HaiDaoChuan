@@ -21,6 +21,13 @@
             <TextBlock x:Name="Release" Classes="muted" FontSize="12" TextTrimming="CharacterEllipsis"/>
           </StackPanel>
           <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Spacing="7">
+            <Grid>
+              <Button Classes="tool" Click="OpenUpdates" ToolTip.Tip="检查更新与局域网共享" AutomationProperties.Name="检查更新">
+                <TextBlock Classes="icon" Text="&#xe08d;" FontSize="20"/>
+              </Button>
+              <Ellipse x:Name="UpdateDot" Width="8" Height="8" Fill="#E15836" IsVisible="False"
+                       HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,4,2,0" IsHitTestVisible="False"/>
+            </Grid>
             <Ellipse x:Name="Dot" Width="8" Height="8" Fill="#93A5AD"/>
             <TextBlock x:Name="Network" Classes="muted" Text="准备中" VerticalAlignment="Center"/>
           </StackPanel>
@@ -181,6 +188,33 @@
         <TextBlock TextWrapping="Wrap" x:Name="NoticeText" Foreground="#144E4D"/>
       </Border>
     </Grid>
+    <Border x:Name="UpdatePanel" IsVisible="False" Background="#660A2832" Padding="12">
+      <Border Background="White" CornerRadius="8" MaxWidth="450" VerticalAlignment="Center" Padding="18">
+        <ScrollViewer>
+          <StackPanel Spacing="10">
+            <DockPanel>
+              <Button DockPanel.Dock="Right" Classes="tool" Click="HideUpdates" ToolTip.Tip="关闭">
+                <TextBlock Classes="icon" Text="&#xe1b1;"/>
+              </Button>
+              <TextBlock Classes="section" Text="软件更新"/>
+            </DockPanel>
+            <TextBlock x:Name="UpdateHeading" FontWeight="SemiBold" TextWrapping="Wrap"/>
+            <TextBlock x:Name="UpdateDetails" Classes="muted" TextWrapping="Wrap"/>
+            <TextBlock x:Name="UpdateStatus" TextWrapping="Wrap" Foreground="{StaticResource Green}"/>
+            <ProgressBar x:Name="UpdateProgress" Height="5" Maximum="100" Foreground="{StaticResource Green}"/>
+            <Button x:Name="UpdateNow" Classes="primary" Click="InstallUpdate" HorizontalAlignment="Stretch"/>
+            <Button x:Name="UpdateCheck" Content="检查更新" Click="CheckUpdates" HorizontalAlignment="Stretch"/>
+            <Button x:Name="UpdateCancel" Content="取消" Click="CancelUpdate" HorizontalAlignment="Stretch"/>
+            <Border BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Margin="0,6,0,0"/>
+            <CheckBox x:Name="ShareUpdates" Click="ToggleSharing">
+              <TextBlock Text="在局域网共享已验证的更新包" TextWrapping="Wrap"/>
+            </CheckBox>
+            <ComboBox x:Name="UpdateTargets" HorizontalAlignment="Stretch" AutomationProperties.Name="缓存平台"/>
+            <Button x:Name="CacheUpdate" Click="CachePackage" Content="缓存安装包" HorizontalAlignment="Stretch"/>
+          </StackPanel>
+        </ScrollViewer>
+      </Border>
+    </Border>
     <Border x:Name="Overlay" IsVisible="False" Background="#660A2832" Padding="14">
       <Border Background="White" CornerRadius="8" MaxWidth="410" VerticalAlignment="Center" Padding="22">
         <ScrollViewer>

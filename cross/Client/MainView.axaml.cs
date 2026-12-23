@@ -37,7 +37,7 @@ public partial class MainView : UserControl, IDisposable
         _messageTimer.Tick += (_, _) => { _messageTimer.Stop(); Notice.IsVisible = false; };
         _timer.Tick += async (_, _) => { if (_session != null) await _session.RefreshAsync(false); };
         SizeChanged += (_, _) => LayoutPanes();
-        Loaded += (_, _) => { LayoutPanes(); Start(); };
+        Loaded += (_, _) => { LayoutPanes(); StartUpdates(); Start(); };
         DropTarget.AddHandler(DragDrop.DropEvent, Dropped);
         DropTarget.AddHandler(DragDrop.DragOverEvent, (_, e) =>
         {
@@ -67,6 +67,7 @@ public partial class MainView : UserControl, IDisposable
             if (_stop.IsCancellationRequested) { session.Dispose(); return; }
             session.Start();
             _session = session;
+            if (_updates != null) session.AttachUpdates(_updates);
             Notice.IsVisible = false;
             session.Changed += UpdateNetwork;
             session.Error += Message;
@@ -247,6 +248,7 @@ public partial class MainView : UserControl, IDisposable
     private async void Export(object sender, RoutedEventArgs e)
     {
         var job = Row(sender);
+        _exports++;
         try
         {
             using var destination = await Host.StorageProvider.SaveFilePickerAsync(
@@ -261,6 +263,7 @@ public partial class MainView : UserControl, IDisposable
             Message("已保存：" + destination.Name);
         }
         catch (Exception ex) { Message(Display.Message(ex)); }
+        finally { _exports--; }
     }
 
     private async void PickFolder(object sender, RoutedEventArgs e)
@@ -310,7 +313,7 @@ public partial class MainView : UserControl, IDisposable
         _showing = _session.Request;
         var offer = _showing;
         Overlay.IsVisible = offer != null;
-        Workspace.IsEnabled = offer == null;
+        Workspace.IsEnabled = offer == null && !UpdatePanel.IsVisible;
         if (offer == null) return;
         Ip.IsVisible = false;
         PromptTitle.Text = "收到文件请求";
@@ -372,6 +375,7 @@ public partial class MainView : UserControl, IDisposable
     {
         if (_stop.IsCancellationRequested) return;
         _stop.Cancel();
+        _updates?.Dispose();
         _timer.Stop();
         _messageTimer.Stop();
         _session?.Dispose();
