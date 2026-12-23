@@ -39,7 +39,8 @@ public sealed record UpdatePackage(string Platform, string Name, long Size, stri
 internal sealed record ReleaseCatalog(int Schema, string App, string Version, string Tag, string Notes,
     UpdatePackage[] Packages)
 {
-    private sealed record Envelope(string Payload, string Signature);
+    // 过渡版的 Signature 只供 1.2.0 使用；新版绝不回退到旧签名。
+    private sealed record Envelope(string Payload, string SignatureV2);
     public const int MaxBytes = 32768;
     public Version Number => System.Version.Parse(Version);
     public string SignedText { get; private set; }
@@ -56,7 +57,7 @@ internal sealed record ReleaseCatalog(int Schema, string App, string Version, st
         using var key = new StreamReader(stream);
         using var rsa = RSA.Create();
         rsa.ImportSubjectPublicKeyInfo(Convert.FromBase64String(key.ReadToEnd()), out _);
-        if (!rsa.VerifyData(payload, Convert.FromBase64String(envelope.Signature ?? ""),
+        if (!rsa.VerifyData(payload, Convert.FromBase64String(envelope.SignatureV2 ?? ""),
                 HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1))
             throw new InvalidDataException("更新签名无效。");
 

@@ -1,18 +1,20 @@
 # 海盗传 · Android
 
-版本：1.2.0（跨平台试用版） · 著作者：Felix.Lee
+版本：1.2.1（跨平台试用版） · 著作者：Felix.Lee
 
 安卓版与 Windows、macOS、Linux 使用同一传输协议。[其他平台下载和互传说明](https://github.com/kalixlee/HaiDaoChuan/tree/main)。
 
 ## 安装和使用
 
-安卓 8.0（API 26）及以上，支持 ARM64 手机和 x86_64 设备。[下载 APK](https://github.com/kalixlee/HaiDaoChuan/releases/download/v1.2.0-preview.1/HaiDaoChuan-Android-1.2.0.apk) 并打开安装。包内自带运行库，不用安装 .NET、Java 或开发工具。本试用版沿用上一版的调试签名。
+安卓 8.0（API 26）及以上，支持 ARM64 手机和 x86_64 设备。[下载 APK](https://github.com/kalixlee/HaiDaoChuan/releases/download/v1.2.1-preview.1/HaiDaoChuan-Android-1.2.1.apk) 并打开安装。包内自带运行库，不用安装 .NET、Java 或开发工具。本试用版沿用上一版的调试签名。
 
 与对方连入同一可信局域网，系统询问时授予局域网访问权限。传输期间请让应用保持在前台；系统回收应用后可重开续传。
 
 ## 软件更新
 
-从旧版首次升级需手动安装。1.2.0 起可点顶部云下载图标检查 GitHub 和局域网，优先取同伴缓存，并独立验证签名和文件。确认更新后，会等收发、排队、导入及另存操作结束，再由系统安装器确认。若系统要求安装权限，授权后返回再次点安装。也可以选择其他平台的包点“缓存安装包”，保持应用在前台以便同事下载。[共享与更新说明](https://github.com/kalixlee/HaiDaoChuan/tree/main#软件更新)。
+1.2.0 用户可点顶部云下载图标，选择“检查更新”安装 1.2.1 双签过渡版，重启后再检查后续更新。1.1.1 及更早版本须手动安装 APK。不要卸载旧版。
+
+更新同时检查 GitHub 和局域网，优先取同伴缓存，并独立验证签名和文件。确认更新后，会等收发、排队、导入及另存操作结束，再由系统安装器确认。若系统要求安装权限，授权后返回再次点安装。也可以选择其他平台的包点“缓存安装包”，保持应用在前台以便同事下载。[共享与更新说明](https://github.com/kalixlee/HaiDaoChuan/tree/main#软件更新)。
 
 ## 收发文件
 
