@@ -1,6 +1,6 @@
-#requires -Version 7.3
+#requires -Version 7.5
 param(
-    [switch]$Initialize,
+    [switch]$Bridge,
     [string]$Tag,
     [string]$Notes,
     [string]$OutputDirectory = (Join-Path $PSScriptRoot '../dist')
@@ -8,31 +8,13 @@ param(
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
 $public = Join-Path $root 'shared/Updates/release.pub'
-$name = 'HaiDaoChuan.Updates.v1'
 $version = ([xml](Get-Content -LiteralPath "$root/src/HaiDaoChuan.csproj" -Raw)).Project.PropertyGroup.Version
-if (!$IsWindows) { throw '请在原 Windows 发布账号下签名。' }
-if ($Initialize) {
-    if ((Test-Path -LiteralPath $public) -or [Security.Cryptography.CngKey]::Exists($name)) {
-        throw '已有签名身份，不允许自动替换。'
-    }
-    $null = [IO.Directory]::CreateDirectory((Split-Path $public))
-    $options = [Security.Cryptography.CngKeyCreationParameters]::new()
-    $options.KeyUsage = [Security.Cryptography.CngKeyUsages]::Signing
-    $options.ExportPolicy = [Security.Cryptography.CngExportPolicies]::None
-    $options.Parameters.Add([Security.Cryptography.CngProperty]::new('Length', [BitConverter]::GetBytes([int]3072), 0))
-    $key = [Security.Cryptography.CngKey]::Create([Security.Cryptography.CngAlgorithm]::Rsa, $name, $options)
-} else {
-    $key = [Security.Cryptography.CngKey]::Open($name)
+if ($Bridge.IsPresent -ne ($version -ceq '1.2.1') -or [version]$version -lt [version]'1.2.1') {
+    throw '仅 1.2.1 必须且允许使用 -Bridge 双签。后续版本只用新密钥签名。'
 }
-$rsa = [Security.Cryptography.RSACng]::new($key)
+. "$PSScriptRoot/SigningKey.ps1"
+$rsa = Open-LocalSigner ([IO.File]::ReadAllText($public).Trim())
 try {
-    $pin = [Convert]::ToBase64String($rsa.ExportSubjectPublicKeyInfo())
-    if ($Initialize) {
-        [IO.File]::WriteAllText($public, $pin)
-        Write-Host "已创建本机用户专用签名身份，仅导出公钥：$public"
-        return
-    }
-    if ([IO.File]::ReadAllText($public).Trim() -cne $pin) { throw '本机签名密钥与客户端信任的公钥不一致。' }
     if ($Tag -cnotmatch "^v$([regex]::Escape($version))(-preview\.[1-9][0-9]*)?$" -or
         [string]::IsNullOrWhiteSpace($Notes) -or $Notes.Length -gt 1200) { throw '版本或更新说明有误。' }
     $targets = [ordered]@{
@@ -63,12 +45,26 @@ try {
         [Security.Cryptography.RSASignaturePadding]::Pkcs1)
     $envelope = [ordered]@{
         Payload = [Convert]::ToBase64String($bytes)
-        Signature = [Convert]::ToBase64String($signature)
-    } | ConvertTo-Json -Compress
+        SignatureV2 = [Convert]::ToBase64String($signature)
+    }
+    if ($Bridge) {
+        $oldKey = [Security.Cryptography.CngKey]::Open('HaiDaoChuan.Updates.v1')
+        $oldRsa = [Security.Cryptography.RSACng]::new($oldKey)
+        try {
+            $hash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($oldRsa.ExportSubjectPublicKeyInfo()))
+            if ($hash -cne 'EDECEEEB4AACED05B17A8D1950FA0B95877D53082BA7F40CB5B0916DC7A75FF7') {
+                throw '旧签名身份不属于 1.2.0 客户端。'
+            }
+            $envelope.Signature = [Convert]::ToBase64String($oldRsa.SignData($bytes,
+                [Security.Cryptography.HashAlgorithmName]::SHA256, [Security.Cryptography.RSASignaturePadding]::Pkcs1))
+        } finally {
+            $oldRsa.Dispose()
+            $oldKey.Dispose()
+        }
+    }
     $path = Join-Path $OutputDirectory "updates-$version.json"
-    [IO.File]::WriteAllText($path, $envelope)
+    Write-NewFile $path ([Text.Encoding]::UTF8.GetBytes(($envelope | ConvertTo-Json -Compress)))
     Get-FileHash -LiteralPath $path
 } finally {
     $rsa.Dispose()
-    $key.Dispose()
 }

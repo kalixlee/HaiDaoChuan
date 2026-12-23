@@ -6,3 +6,7 @@ obj/
 dist/
 *.user
 *.wixpdb
+*.p8
+*.dpapi
+*.pfx
+*.keystore

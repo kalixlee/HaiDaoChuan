@@ -14,7 +14,7 @@
     <Authors>Felix.Lee</Authors>
     <Company>$(Authors)</Company>
     <Copyright>Copyright © $(Authors)</Copyright>
-    <Version>1.2.0</Version>
+    <Version>1.2.1</Version>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <ApplicationIcon>Assets\App.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>

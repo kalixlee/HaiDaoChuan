@@ -1,23 +1,25 @@
 # 海盗传
 
-版本：1.2.0（跨平台试用版） · 著作者：Felix.Lee
+版本：1.2.1（跨平台试用版） · 著作者：Felix.Lee
 
 海盗传用于同一可信局域网内的文件互传。Windows、macOS、Linux 和 Android 共用传输协议，支持显示设备名和 IP、自动发现、手动连接、断点续传和文件校验。
 
 ## 下载和安装
 
-**每台设备只下载对应的一份文件。** 各端已自带应用运行时，不用另外安装 .NET、Java 或开发工具，也不用下载源代码。1.1.1 及更早版本没有内置更新，首次升级到 1.2.0 请等收发完成后手动安装一次。
+**使用 1.2.0 的用户**：点版本号旁的云下载图标，选择“检查更新”，按提示升级到 1.2.1。此版本同时由新旧更新密钥签名，用于切换至新的更新公钥。无需卸载、清空数据或安装证书。以后即使有更高版本，1.2.0 也请先升级至 1.2.1，重启应用后再检查更新。
+
+**首次安装或使用 1.1.1 及更早版本的用户**：旧版没有内置更新，请等收发结束后手动安装。每台设备只下载对应的一份文件。各端已自带应用运行时，不用另外安装 .NET、Java 或开发工具，也不用下载源代码。
 
 | 设备 | 直接下载 | 安装方法 |
 | --- | --- | --- |
-| Windows 10 / 11，64 位 x64 | [Windows 安装包（MSI）](https://github.com/kalixlee/HaiDaoChuan/releases/download/v1.2.0-preview.1/HaiDaoChuan-Windows-x64-1.2.0.msi) | 退出旧版，双击安装，打开桌面上的“海盗传” |
-| Mac，Apple 芯片（M 系列） | [Mac 版（Apple 芯片）](https://github.com/kalixlee/HaiDaoChuan/releases/download/v1.2.0-preview.1/HaiDaoChuan-macOS-Apple-Silicon-arm64-1.2.0.app.tar.gz) | 双击解压，将“海盗传.app”拖到“应用程序” |
-| Mac，Intel 处理器 | [Mac 版（Intel）](https://github.com/kalixlee/HaiDaoChuan/releases/download/v1.2.0-preview.1/HaiDaoChuan-macOS-Intel-x64-1.2.0.app.tar.gz) | 同上。可在“关于本机”查看芯片或处理器 |
-| Ubuntu / Debian 桌面，x64 | [Linux 安装包（DEB，推荐）](https://github.com/kalixlee/HaiDaoChuan/releases/download/v1.2.0-preview.1/HaiDaoChuan-Linux-amd64-1.2.0.deb) | 用系统软件中心打开并安装，从应用菜单启动 |
-| 其他兼容的 Linux 桌面，x64 | [Linux 解压版](https://github.com/kalixlee/HaiDaoChuan/releases/download/v1.2.0-preview.1/HaiDaoChuan-Linux-x64-1.2.0.tar.gz) | 完整解压，打开文件夹内的 `HaiDaoChuan` |
-| Android 8.0 及以上，ARM64 或 x86_64 | [安卓安装包（APK）](https://github.com/kalixlee/HaiDaoChuan/releases/download/v1.2.0-preview.1/HaiDaoChuan-Android-1.2.0.apk) | 在设备上打开安装包，按提示安装并允许局域网访问 |
+| Windows 10 / 11，64 位 x64 | [Windows 安装包（MSI）](https://github.com/kalixlee/HaiDaoChuan/releases/download/v1.2.1-preview.1/HaiDaoChuan-Windows-x64-1.2.1.msi) | 退出旧版，双击安装，打开桌面上的“海盗传” |
+| Mac，Apple 芯片（M 系列） | [Mac 版（Apple 芯片）](https://github.com/kalixlee/HaiDaoChuan/releases/download/v1.2.1-preview.1/HaiDaoChuan-macOS-Apple-Silicon-arm64-1.2.1.app.tar.gz) | 双击解压，将“海盗传.app”拖到“应用程序” |
+| Mac，Intel 处理器 | [Mac 版（Intel）](https://github.com/kalixlee/HaiDaoChuan/releases/download/v1.2.1-preview.1/HaiDaoChuan-macOS-Intel-x64-1.2.1.app.tar.gz) | 同上。可在“关于本机”查看芯片或处理器 |
+| Ubuntu / Debian 桌面，x64 | [Linux 安装包（DEB，推荐）](https://github.com/kalixlee/HaiDaoChuan/releases/download/v1.2.1-preview.1/HaiDaoChuan-Linux-amd64-1.2.1.deb) | 用系统软件中心打开并安装，从应用菜单启动 |
+| 其他兼容的 Linux 桌面，x64 | [Linux 解压版](https://github.com/kalixlee/HaiDaoChuan/releases/download/v1.2.1-preview.1/HaiDaoChuan-Linux-x64-1.2.1.tar.gz) | 完整解压，打开文件夹内的 `HaiDaoChuan` |
+| Android 8.0 及以上，ARM64 或 x86_64 | [安卓安装包（APK）](https://github.com/kalixlee/HaiDaoChuan/releases/download/v1.2.1-preview.1/HaiDaoChuan-Android-1.2.1.apk) | 在设备上打开安装包，按提示安装并允许局域网访问 |
 
-[全部下载文件](https://github.com/kalixlee/HaiDaoChuan/releases/tag/v1.2.0-preview.1) · [SHA-256 校验清单](https://github.com/kalixlee/HaiDaoChuan/releases/download/v1.2.0-preview.1/SHA256SUMS.txt) · [已签名的更新清单](https://github.com/kalixlee/HaiDaoChuan/releases/download/v1.2.0-preview.1/updates.json)
+[全部下载文件](https://github.com/kalixlee/HaiDaoChuan/releases/tag/v1.2.1-preview.1) · [SHA-256 校验清单](https://github.com/kalixlee/HaiDaoChuan/releases/download/v1.2.1-preview.1/SHA256SUMS.txt) · [双签名更新清单](https://github.com/kalixlee/HaiDaoChuan/releases/download/v1.2.1-preview.1/updates.json)
 
 - **Windows 升级**：新版自带 .NET 10 和 WPF，不再检查 .NET Framework 4.8。用原 Windows 账号安装即可沿用设备身份、接收目录和传输记录。
 - **Linux**：推荐用 DEB，所需系统库由软件中心自动处理，可能要联网。解压版仅适合已具备常用图形和系统库的 [兼容桌面](https://github.com/kalixlee/HaiDaoChuan/tree/linux#安装)，不适用于精简或无桌面系统。
@@ -61,7 +63,7 @@
 
 ## 验证范围
 
-已在 Windows 本机检查 MSI 自包含启动、四端传输组件 12 个方向的双进程续传及损坏检测。更新测试使用本机 TLS 回环传输六种签名包，覆盖离线共享、缓存损坏、取消等待及传输结束后才交接安装。未完成四种系统真机之间的联测或逐端实际覆盖安装。
+已在 Windows 本机检查 MSI 自包含启动、四端传输组件 12 个方向的双进程续传及损坏检测。四端的 1.2.0 和 1.2.1 组件均验证通过双签清单。旧版更新器通过本机 TLS 回环从新版共享端离线下载并校验六个包，覆盖缓存损坏、取消等待及传输结束后才交接安装。Windows 升级标识、Android 包名和安装证书与上版一致。未完成四种系统真机之间的联测或逐端实际覆盖安装。
 
 <details>
 <summary>开发者：源码分支与构建方法</summary>
@@ -74,10 +76,13 @@ Windows 分支使用 C#、WPF 和 .NET 10。构建机需要支持 .NET 10 的 SD
 pwsh -File .\build\Package.ps1
 ```
 
-脚本发布 `win-x64` 自包含单文件，检查运行时和窗口资源后生成 `dist\海盗传-1.2.0-Windows-x64.msi`。客户端内嵌 Lucide 图标字体，许可见 `src\Assets\LICENSE`。
+脚本发布 `win-x64` 自包含单文件，检查运行时和窗口资源后生成 `dist\海盗传-1.2.1-Windows-x64.msi`。客户端内嵌 Lucide 图标字体，许可见 `src\Assets\LICENSE`。
 
-更新发布流程：四个分支的 `shared/Updates/` 与内嵌公钥必须一致。每次增加三段式版本号及安卓版本码，不要重用同一版本替换包。将六个构建产物放到主分支的 `dist`，由原 Windows 发布账号运行 `pwsh -File ./build/Sign-Updates.ps1 -Tag v1.2.0-preview.1 -Notes '本次更新说明'`（替换为实际新版本）。私钥由 Windows 密钥存储保管，不能提交或自动重建。`-Initialize` 仅用于创建全新独立信任链，不能替换现有客户端信任的密钥。
+### 更新签名与后续发布
 
-按签名清单 `Payload` 中的 `Packages.Name` 为文件命名，把六个包和 `updates.json` 上传至对应 GitHub Release。确认下载无误后，再将同一份 `dist/updates-版本号.json` 作为 `main` 根目录的 `updates.json` 提交，启用该版本检查。清单只指向本仓库固定的发行附件，支持试用版。
+1. **保留过渡入口**：`main` 根目录的 `updates.json` 固定指向 1.2.1，须永久保留这个版本的发布附件。只有 1.2.1 使用 `-Bridge`，对相同的 `Payload` 生成 `Signature` 和 `SignatureV2`。1.2.0 验证前者，1.2.1 起只验证后者，不能回退到旧公钥。
+2. **恢复发布身份**：新 Windows 账号使用 PowerShell 7.5 或更高版本，运行 `pwsh -STA -File ./build/Manage-Backup.ps1 -Action Verify -Folder '备份目录'`，在本机输入密码。将 `Verify` 改为 `Restore` 可恢复签名，已有密钥不会被覆盖。恢复后用当前账号保护本机签名副本。更新密钥与 Android 应用签名证书是两种不同的身份。
+3. **签发下一版**：保持四个分支的 `shared/Updates/` 与内嵌公钥一致。增加三段式版本号及安卓版本码，不要重用同一版本。将六个构建产物放进主分支 `dist`，运行 `pwsh -File ./build/Sign-Updates.ps1 -Tag v1.2.2-preview.1 -Notes '本次更新说明'`（替换为实际版本）。后续版本只需要新密钥。
+4. **启用新版本**：按清单 `Packages.Name` 命名，把六个包、签名清单 `updates.json` 及 SHA-256 校验清单上传至对应 GitHub Release。核对下载后只将 `dist/updates-版本号.json` 提交到 `main` 根目录的 `updates-v2.json`，不要覆盖旧入口。私钥、备份及密码均不得提交。
 
 </details>
