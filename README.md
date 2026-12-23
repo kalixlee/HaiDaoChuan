@@ -1,12 +1,14 @@
 # 海盗传 · Android
 
-版本：1.1.0 · 著作者：Felix.Lee
+版本：1.1.1（跨平台试用版） · 著作者：Felix.Lee
 
-`android` 分支使用 C#、.NET 11 for Android 和 Avalonia。共享界面与传输核心位于 `cross/Client` 和 `cross/Core`，目标为 .NET 10。`src` 中保留了与 Windows 1.0.1 共用的协议及原 Windows 工程。其他分支：`main`（Windows）、`linux`、`macos`。
+安卓版与 Windows、macOS、Linux 使用同一传输协议。[其他平台下载和互传说明](https://github.com/kalixlee/HaiDaoChuan/tree/main)。
 
 ## 安装和使用
 
-安卓 8.0（API 26）及以上，支持 ARM64 手机和 x86_64 设备。安装 `海盗传-1.1.0-Android.apk`。与对方连入同一可信局域网，系统询问时授予局域网访问权限。传输期间请让应用保持在前台；系统回收应用后可重开续传。
+安卓 8.0（API 26）及以上，支持 ARM64 手机和 x86_64 设备。[下载 APK](https://github.com/kalixlee/HaiDaoChuan/releases/download/v1.1.1-preview.1/HaiDaoChuan-Android-1.1.1.apk) 并打开安装。包内自带运行库，不用安装 .NET、Java 或开发工具。本试用版沿用上一版的调试签名。
+
+与对方连入同一可信局域网，系统询问时授予局域网访问权限。传输期间请让应用保持在前台；系统回收应用后可重开续传。
 
 ## 收发文件
 
@@ -26,7 +28,9 @@
 - 设备搜不到时，可刷新列表或直接输入对方的 IPv4。若直连也失败，检查对方软件是否已打开、端口是否可用、无线接入点是否隔离了终端。
 - 文件走 TLS 加密连接，发送时会核对目标设备的证书指纹。初次发现和对方报告的计算机名不是经过认证的身份，请只接收可信来源的文件。两端均须运行海盗传，不与其他传输工具互通。
 
-## 构建
+## 开发者构建
+
+`android` 分支使用 C#、.NET 11 for Android 和 Avalonia。共享界面与传输核心位于 `cross/Client` 和 `cross/Core`，目标为 .NET 10。
 
 需要 .NET 11 SDK、`android` 工作负载、Android SDK 37、JDK 21 和 PowerShell 7。仓库根目录执行：
 

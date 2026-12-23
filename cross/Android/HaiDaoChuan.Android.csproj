@@ -6,7 +6,7 @@
     <ApplicationId>io.github.kalixlee.haidaochuan</ApplicationId>
     <ApplicationTitle>海盗传</ApplicationTitle>
     <ApplicationDisplayVersion>$(Version)</ApplicationDisplayVersion>
-    <ApplicationVersion>10100</ApplicationVersion>
+    <ApplicationVersion>10101</ApplicationVersion>
     <SupportedOSPlatformVersion>26</SupportedOSPlatformVersion>
     <RuntimeIdentifiers>android-arm64;android-x64</RuntimeIdentifiers>
     <AndroidPackageFormats>apk</AndroidPackageFormats>
