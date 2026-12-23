@@ -189,7 +189,7 @@ namespace HaiDaoChuan
             if (_pending.Count == 0)
             {
                 Overlay.Visibility = ReceiveDialog.Visibility = Visibility.Collapsed;
-                Workspace.IsEnabled = true;
+                Workspace.IsEnabled = !UpdatePanel.IsVisible;
                 Title = App.ProductName;
                 return;
             }

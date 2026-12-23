@@ -14,12 +14,14 @@
     <Authors>Felix.Lee</Authors>
     <Company>$(Authors)</Company>
     <Copyright>Copyright © $(Authors)</Copyright>
-    <Version>1.1.1</Version>
+    <Version>1.2.0</Version>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <ApplicationIcon>Assets\App.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="../shared/Updates/*.cs" Link="Updates/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../shared/Updates/release.pub" LogicalName="HaiDaoChuan.ReleaseKey" />
     <Resource Include="Assets\lucide.ttf" />
     <Resource Include="Assets\App.ico" />
   </ItemGroup>

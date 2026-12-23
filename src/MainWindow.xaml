@@ -131,8 +131,18 @@
                             <TextBlock Text="通过 IP 连接" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Button>
-                    <TextBlock Grid.Row="5" Text="{x:Static local:App.ReleaseLabel}" FontSize="12"
-                               Foreground="#526876" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                    <DockPanel Grid.Row="5" Margin="5,0">
+                        <Grid DockPanel.Dock="Right" VerticalAlignment="Center">
+                            <Button x:Name="UpdateButton" Click="OpenUpdates" Style="{StaticResource Tool}"
+                                    ToolTip="检查更新与局域网共享" AutomationProperties.Name="检查更新">
+                                <TextBlock Style="{StaticResource Icon}" Text="&#xe08d;"/>
+                            </Button>
+                            <Ellipse x:Name="UpdateDot" Visibility="Collapsed" Fill="#E15836" Width="8" Height="8"
+                                     VerticalAlignment="Top" HorizontalAlignment="Right" IsHitTestVisible="False"/>
+                        </Grid>
+                        <TextBlock Text="{x:Static local:App.ReleaseLabel}" FontSize="12" TextTrimming="CharacterEllipsis"
+                                   Foreground="#526876" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                    </DockPanel>
                 </Grid>
             </Border>
 
@@ -292,6 +302,36 @@
                     </DockPanel>
                 </Border>
             </Grid>
+        </Grid>
+        <Grid x:Name="UpdatePanel" Background="#65112A35" Visibility="Collapsed">
+            <Border Style="{StaticResource Dialog}" Width="454" MaxHeight="510">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel>
+                        <DockPanel>
+                            <Button DockPanel.Dock="Right" Style="{StaticResource Tool}" Click="HideUpdates" ToolTip="关闭">
+                                <TextBlock Style="{StaticResource Icon}" Text="&#xe1b1;"/>
+                            </Button>
+                            <TextBlock Style="{StaticResource Title}" Text="软件更新" VerticalAlignment="Center"/>
+                        </DockPanel>
+                        <TextBlock x:Name="UpdateHeading" FontWeight="SemiBold" Margin="0,14,0,6"/>
+                        <TextBlock x:Name="UpdateDetails" TextWrapping="Wrap" Foreground="{StaticResource Muted}"/>
+                        <TextBlock x:Name="UpdateStatus" Margin="0,12,0,8" TextWrapping="Wrap" Foreground="{StaticResource Green}"/>
+                        <ProgressBar x:Name="UpdateProgress" Height="5" Maximum="100" Foreground="{StaticResource Green}" Margin="0,0,0,12"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Button Name="UpdateCheck" Click="CheckUpdates" Content="检查更新"/>
+                            <Button Name="UpdateCancel" Click="CancelUpdate" Content="取消"/>
+                            <Button Name="UpdateNow" Click="InstallUpdate" Content="下载并在空闲时安装"
+                                    Style="{StaticResource MainAction}" Margin="10,0,0,0"/>
+                        </StackPanel>
+                        <Separator Margin="0,20,0,16"/>
+                        <CheckBox x:Name="ShareUpdates" Content="在局域网共享已验证的更新包" Click="ToggleSharing"/>
+                        <DockPanel Margin="0,12,0,2">
+                            <Button DockPanel.Dock="Right" x:Name="CacheUpdate" Click="CachePackage" Content="缓存安装包" Margin="10,0,0,0"/>
+                            <ComboBox x:Name="UpdateTargets" VerticalContentAlignment="Center" AutomationProperties.Name="缓存平台"/>
+                        </DockPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
         </Grid>
         <Border Name="Toast" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Bottom"
                 CornerRadius="6" Background="#F1213742" Padding="18,10" Margin="0,0,0,50" IsHitTestVisible="False">

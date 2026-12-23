@@ -55,6 +55,7 @@ namespace HaiDaoChuan
 
         private async void WindowLoaded(object sender, RoutedEventArgs e)
         {
+            StartUpdates();
             try
             {
                 _settings = Preferences.Load(_directory);
@@ -75,6 +76,7 @@ namespace HaiDaoChuan
                 _identity = identity;
                 _interfaces = Lan.Interfaces();
                 _receiver = new Receiver(identity, () => _settings.Folder);
+                _updates.Attach(_receiver);
                 _receiver.Requested += offer => Post(() => OnRequest(offer));
                 _receiver.Progressed += (offer, update) => Post(() =>
                 {
@@ -285,6 +287,12 @@ namespace HaiDaoChuan
 
         private void WindowKeyDown(object sender, KeyEventArgs e)
         {
+            if (e.Key == Key.Escape && UpdatePanel.IsVisible && !Overlay.IsVisible)
+            {
+                HideUpdates(sender, e);
+                e.Handled = true;
+                return;
+            }
             if (IpDialog.Visibility != Visibility.Visible) return;
             if (e.Key == Key.Escape) CancelIp(null, null);
             else if (e.Key == Key.Enter) ConnectIp(null, null);
@@ -334,6 +342,7 @@ namespace HaiDaoChuan
                 return;
             }
             _closing = true;
+            _updates?.Dispose();
             _announcer.Stop();
             _closed.Cancel();
             foreach (var offer in _pending) offer.Respond(false);
