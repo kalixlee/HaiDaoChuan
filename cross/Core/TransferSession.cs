@@ -30,6 +30,9 @@ public sealed class TransferSession : IDisposable
     public Incoming Request => _pending.FirstOrDefault();
     public string Folder => _settings.Folder;
     public bool CanDiscover => _discovery != null;
+    public bool Transferring => _current != null || _queue.Count > 0 || _incoming.Count > 0 ||
+        _pending.Count > 0 || Jobs.Any(j => j.Active);
+    public void AttachUpdates(Updates.UpdateController updates) => updates.Attach(_receiver);
     public string[] Addresses { get; private set; } = Array.Empty<string>();
     public event Action Changed;
     public event Action<string> Error;

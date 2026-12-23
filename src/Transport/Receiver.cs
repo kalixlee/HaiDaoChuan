@@ -34,7 +34,24 @@ namespace HaiDaoChuan.Transport
         private readonly Identity _identity;
         private readonly Func<string> _folder;
         private readonly CancellationTokenSource _shutdown = new CancellationTokenSource();
-        private readonly SemaphoreSlim _slots = new SemaphoreSlim(8);
+        private const int Capacity = 8;
+        private readonly SemaphoreSlim _slots = new SemaphoreSlim(Capacity);
+        private readonly object _admission = new object();
+        private bool _installing;
+        internal Action<byte, BinaryReader, BinaryWriter> ShareUpdate { get; set; }
+        internal bool IsIdle => _slots.CurrentCount == Capacity;
+
+        // 连接从握手直到最终应答写完都占用名额，检查空闲与禁止新连接必须原子完成。
+        public bool TryBeginInstall()
+        {
+            lock (_admission)
+            {
+                if (_installing || !IsIdle || _shutdown.IsCancellationRequested) return false;
+                return _installing = true;
+            }
+        }
+
+        public void CancelInstall() { lock (_admission) _installing = false; }
         private readonly ConcurrentDictionary<string, byte> _busy = new ConcurrentDictionary<string, byte>();
         public event Action<Incoming> Requested;
         public event Action<Incoming, Update> Progressed;
@@ -61,7 +78,10 @@ namespace HaiDaoChuan.Transport
                 try
                 {
                     var client = _listener.AcceptTcpClient();
-                    if (!_slots.Wait(0)) { client.Close(); continue; }
+                    lock (_admission)
+                    {
+                        if (_installing || !_slots.Wait(0)) { client.Close(); continue; }
+                    }
                     Task.Run(() =>
                     {
                         try
@@ -99,7 +119,12 @@ namespace HaiDaoChuan.Transport
                 {
                     writer.Write(Protocol.Magic);
                     Protocol.WriteText(writer, Lan.DeviceName);
-                    if ((Command)reader.ReadByte() != Command.Offer) return;
+                    var command = reader.ReadByte();
+                    if (command != (byte)Command.Offer)
+                    {
+                        ShareUpdate?.Invoke(command, reader, writer);
+                        return;
+                    }
                     var offer = new Incoming
                     {
                         Address = address.ToString(),

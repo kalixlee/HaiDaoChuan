@@ -92,7 +92,7 @@ namespace HaiDaoChuan.Transport
             }
         }
 
-        private static T Connect<T>(string address, int port, string expectedFingerprint, CancellationToken token,
+        internal static T Connect<T>(string address, int port, string expectedFingerprint, CancellationToken token,
             Func<Peer, BinaryReader, BinaryWriter, T> exchange)
         {
             if (!IPAddress.TryParse(address, out var ip) || ip.ToString() != address ||

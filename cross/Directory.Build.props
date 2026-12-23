@@ -1,7 +1,7 @@
 <Project>
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-    <Version>1.1.1</Version>
+    <Version>1.2.0</Version>
     <Product>海盗传</Product>
     <Authors>Felix.Lee</Authors>
     <Company>$(Authors)</Company>

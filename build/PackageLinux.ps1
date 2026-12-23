@@ -42,8 +42,8 @@ Architecture: $debArch
 Section: net
 Priority: optional
 Maintainer: Felix.Lee <274953915+kalixlee@users.noreply.github.com>
-Depends: libc6, libgcc-s1, libstdc++6, libgl1, libx11-6, libice6, libsm6, libxrandr2, libxi6, libxcursor1, libxext6, libfontconfig1, libfreetype6, libssl3 | libssl3t64, libicu78 | libicu76 | libicu74 | libicu72 | libicu70, zlib1g
-Recommends: fonts-noto-cjk, xdg-utils
+Depends: libc6, libgcc-s1, libstdc++6, libgl1, libx11-6, libice6, libsm6, libxrandr2, libxi6, libxcursor1, libxext6, libfontconfig1, libfreetype6, libssl3 | libssl3t64, libicu78 | libicu76 | libicu74 | libicu72 | libicu70, zlib1g, xdg-utils
+Recommends: fonts-noto-cjk
 Description: 海盗传局域网文件传输工具
  支持设备发现、通过 IP 连接、断点续传和文件校验。
 

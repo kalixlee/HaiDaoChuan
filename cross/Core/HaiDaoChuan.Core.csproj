@@ -1,5 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
+    <Compile Include="../../shared/Updates/*.cs" Link="Updates/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../../shared/Updates/release.pub" LogicalName="HaiDaoChuan.ReleaseKey" />
     <Compile Include="../../src/Models.cs" Link="Models.cs" />
     <Compile Include="../../src/Transport/*.cs" Exclude="../../src/Transport/Identity.cs" Link="Transport/%(Filename)%(Extension)" />
   </ItemGroup>
