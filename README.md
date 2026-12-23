@@ -1,12 +1,12 @@
 # 海盗传 · macOS
 
-版本：1.1.0 · 著作者：Felix.Lee
+版本：1.1.1（跨平台试用版） · 著作者：Felix.Lee
 
-`macos` 分支使用 C#、.NET 10 和 Avalonia。桌面入口位于 `cross/Desktop`，界面与传输核心位于 `cross/Client` 和 `cross/Core`。`src` 中保留了与 Windows 1.0.1 共用的协议及原 Windows 工程。其他分支：`main`（Windows）、`linux`、`android`。
+Mac 版与 Windows、Linux、Android 使用同一传输协议。[其他平台下载和互传说明](https://github.com/kalixlee/HaiDaoChuan/tree/main)。
 
 ## 安装
 
-在“关于本机”中查看处理器。Apple 芯片选 `海盗传-1.1.0-macOS-arm64.app.tar.gz`，Intel 选 `海盗传-1.1.0-macOS-x64.app.tar.gz`。两个版本都自带 .NET 运行时。
+在“关于本机”中查看处理器，选择 [Apple 芯片（M 系列）版](https://github.com/kalixlee/HaiDaoChuan/releases/download/v1.1.1-preview.1/HaiDaoChuan-macOS-Apple-Silicon-arm64-1.1.1.app.tar.gz) 或 [Intel 版](https://github.com/kalixlee/HaiDaoChuan/releases/download/v1.1.1-preview.1/HaiDaoChuan-macOS-Intel-x64-1.1.1.app.tar.gz)。两种架构都自带 .NET 10 和界面运行库，无需另装 .NET 或开发工具。
 
 解压后将 `海盗传.app` 拖入“应用程序”。首次启动如系统询问，请允许局域网访问和接收目录访问。交叉构建的试用包未使用 Apple 开发者证书签名、未公证，系统可能阻止打开。正式分发需在 Mac 上签名并公证。
 
@@ -28,6 +28,8 @@
 - 设备搜不到时，可刷新列表或直接输入对方的 IPv4。若直连也失败，检查对方软件是否已打开、端口是否可用、无线接入点是否隔离了终端。
 - 文件走 TLS 加密连接，发送时会核对目标设备的证书指纹。初次发现和对方报告的计算机名不是经过认证的身份，请只接收可信来源的文件。两端均须运行海盗传，不与其他传输工具互通。
 
-## 构建
+## 开发者构建
+
+`macos` 分支使用 C#、.NET 10 和 Avalonia。桌面入口位于 `cross/Desktop`，界面与传输核心位于 `cross/Client` 和 `cross/Core`。
 
 安装 .NET 10 或更高版本的 SDK、PowerShell 7.3 或更高版本。根目录执行 `pwsh -File ./build/PackageMac.ps1`，产物位于 `dist/`。可加 `-Arch arm64` 或 `-Arch x64` 仅构建一种架构。在 Mac 上构建时脚本调用 `codesign` 添加本地临时签名，不等同于发行签名。Lucide 图标许可见 `src/Assets/LICENSE`。
