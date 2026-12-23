@@ -7,20 +7,13 @@
     <MediaTemplate EmbedCab="yes" CompressionLevel="high"/>
     <Icon Id="HaiDaoChuan.ico" SourceFile="src\Assets\App.ico" />
     <Property Id="ARPPRODUCTICON" Value="HaiDaoChuan.ico"/>
-    <Property Id="NETFRAMEWORKRELEASE">
-      <RegistrySearch Id="NetRelease" Root="HKLM" Key="SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full"
-                      Name="Release" Type="raw" Bitness="always32"/>
-    </Property>
-    <Launch Condition='Installed OR (NETFRAMEWORKRELEASE AND NETFRAMEWORKRELEASE &gt;= "#528040")'
-            Message="$(var.ProductName)需要 .NET Framework 4.8 或更高版本，请安装后重试。"/>
 
     <StandardDirectory Id="DesktopFolder"/>
     <StandardDirectory Id="ProgramMenuFolder"/>
     <StandardDirectory Id="LocalAppDataFolder">
       <Directory Id="INSTALLFOLDER" Name="HaiDaoChuan">
-        <Component Id="Client" Guid="611ECE1E-F818-446B-9BAD-9CF4948C0513">
+        <Component Id="Client" Guid="24A424C8-99DB-4F2A-A580-B56D6A216D3C">
           <File Id="AppExe" Source="$(var.AppExe)" />
-          <File Id="AppConfig" Source="$(var.AppExe).config" />
           <File Id="LucideLicense" Name="Lucide-LICENSE.txt" Source="src\Assets\LICENSE" />
           <RegistryValue Root="HKCU" Key="Software\HaiDaoChuan" Name="Version" Value="[ProductVersion]"
                          Type="string" KeyPath="yes"/>

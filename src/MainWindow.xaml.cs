@@ -294,16 +294,14 @@ namespace HaiDaoChuan
 
         private void PickFolder(object sender, RoutedEventArgs e)
         {
-            using (var dialog = new System.Windows.Forms.FolderBrowserDialog
+            var dialog = new Microsoft.Win32.OpenFolderDialog
             {
-                Description = "选择接收文件夹（已中断的文件保留在原目录）",
-                SelectedPath = _settings.Folder
-            })
-            {
-                if (dialog.ShowDialog() != System.Windows.Forms.DialogResult.OK) return;
-                _settings.Folder = FolderLabel.Text = dialog.SelectedPath;
-                Save();
-            }
+                Title = "选择接收文件夹（已中断的文件保留在原目录）",
+                InitialDirectory = _settings.Folder
+            };
+            if (dialog.ShowDialog(this) != true) return;
+            _settings.Folder = FolderLabel.Text = dialog.FolderName;
+            Save();
         }
 
         private void OpenFolder(object sender, RoutedEventArgs e)

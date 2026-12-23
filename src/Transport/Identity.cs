@@ -33,8 +33,12 @@ namespace HaiDaoChuan.Transport
                 }
             }
             // 证书仅供本程序建立加密连接，不写入系统信任库。
-            Certificate = new X509Certificate2(ProtectedData.Unprotect(File.ReadAllBytes(path), null,
-                DataProtectionScope.CurrentUser), (string)null, X509KeyStorageFlags.UserKeySet);
+            var pkcs12 = ProtectedData.Unprotect(File.ReadAllBytes(path), null, DataProtectionScope.CurrentUser);
+            try
+            {
+                Certificate = X509CertificateLoader.LoadPkcs12(pkcs12, null, X509KeyStorageFlags.UserKeySet);
+            }
+            finally { CryptographicOperations.ZeroMemory(pkcs12); }
             Fingerprint = Protocol.Hash(Certificate.RawData);
         }
 

@@ -1,27 +1,26 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net48</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <PublishTrimmed>false</PublishTrimmed>
     <OutputType>WinExe</OutputType>
     <UseWPF>true</UseWPF>
-    <LangVersion>latest</LangVersion>
     <Product>海盗传</Product>
     <AssemblyTitle>$(Product)</AssemblyTitle>
     <Description>$(Product)局域网文件传输</Description>
     <Authors>Felix.Lee</Authors>
     <Company>$(Authors)</Company>
     <Copyright>Copyright © $(Authors)</Copyright>
-    <Version>1.0.1</Version>
+    <Version>1.1.1</Version>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <ApplicationIcon>Assets\App.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Prefer32Bit>false</Prefer32Bit>
-    <NuGetAudit>false</NuGetAudit>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="System.Security" />
-    <Reference Include="System.Windows.Forms" />
     <Resource Include="Assets\lucide.ttf" />
     <Resource Include="Assets\App.ico" />
-    <None Update="Assets\LICENSE" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>
