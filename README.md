@@ -1,6 +1,6 @@
 # 海盗传 · Linux
 
-版本：1.2.0（跨平台试用版） · 著作者：Felix.Lee
+版本：1.2.1（跨平台试用版） · 著作者：Felix.Lee
 
 Linux 版与 Windows、macOS、Android 使用同一传输协议。[其他平台下载和互传说明](https://github.com/kalixlee/HaiDaoChuan/tree/main)。
 
@@ -8,12 +8,14 @@ Linux 版与 Windows、macOS、Android 使用同一传输协议。[其他平台�
 
 两个 x64 包都自带 .NET 10 和界面运行库，无需另装 .NET 或开发工具，任选其一即可。
 
-- **推荐**：在 Debian、Ubuntu 桌面系统上，用软件中心打开 [DEB 安装包](https://github.com/kalixlee/HaiDaoChuan/releases/download/v1.2.0-preview.1/HaiDaoChuan-Linux-amd64-1.2.0.deb) 并安装。系统库由软件中心自动处理，可能需要联网。安装后从应用菜单启动“海盗传”。
-- [解压版](https://github.com/kalixlee/HaiDaoChuan/releases/download/v1.2.0-preview.1/HaiDaoChuan-Linux-x64-1.2.0.tar.gz) 仅适合已有 X11 或 XWayland、OpenGL、Fontconfig、中文字体、ICU、OpenSSL 3 和 `xdg-open` 的 glibc 桌面。完整解压后打开文件夹中的 `HaiDaoChuan`。
+- **推荐**：在 Debian、Ubuntu 桌面系统上，用软件中心打开 [DEB 安装包](https://github.com/kalixlee/HaiDaoChuan/releases/download/v1.2.1-preview.1/HaiDaoChuan-Linux-amd64-1.2.1.deb) 并安装。系统库由软件中心自动处理，可能需要联网。安装后从应用菜单启动“海盗传”。
+- [解压版](https://github.com/kalixlee/HaiDaoChuan/releases/download/v1.2.1-preview.1/HaiDaoChuan-Linux-x64-1.2.1.tar.gz) 仅适合已有 X11 或 XWayland、OpenGL、Fontconfig、中文字体、ICU、OpenSSL 3 和 `xdg-open` 的 glibc 桌面。完整解压后打开文件夹中的 `HaiDaoChuan`。
 
 ## 软件更新
 
-从旧版首次升级需手动安装。1.2.0 起点顶部云下载图标检查 GitHub 和局域网，优先取同伴缓存，独立验证签名和文件。等待收发和排队结束后，DEB 交给系统软件安装器确认；解压版打开新版压缩包，请完整解压到新目录后启动。也可为其他平台选择“缓存安装包”。[共享与更新说明](https://github.com/kalixlee/HaiDaoChuan/tree/main#软件更新)。
+1.2.0 用户可点顶部云下载图标，选择“检查更新”安装 1.2.1 双签过渡版，重启后再检查后续更新。1.1.1 及更早版本须手动安装。
+
+更新同时检查 GitHub 和局域网，优先取同伴缓存，独立验证签名和文件。等待收发和排队结束后，DEB 交给系统软件安装器确认；解压版打开新版压缩包，请完整解压到新目录后启动。也可为其他平台选择“缓存安装包”。[共享与更新说明](https://github.com/kalixlee/HaiDaoChuan/tree/main#软件更新)。
 
 ## 收发文件
 

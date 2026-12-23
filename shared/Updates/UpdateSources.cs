@@ -38,11 +38,11 @@ internal sealed class UpdateSources
 
     private async Task<Source> OnlineAsync(CancellationToken token)
     {
-        // 仓库中的签名索引也覆盖试用版，不依赖只返回正式版的 releases/latest。
+        // 旧地址永久保留双签过渡版，久未上线的 1.2.0 也能先迁移到新公钥。
         foreach (string url in new[]
         {
-            "https://raw.githubusercontent.com/kalixlee/HaiDaoChuan/main/updates.json",
-            "https://api.github.com/repos/kalixlee/HaiDaoChuan/contents/updates.json?ref=main"
+            "https://raw.githubusercontent.com/kalixlee/HaiDaoChuan/main/updates-v2.json",
+            "https://api.github.com/repos/kalixlee/HaiDaoChuan/contents/updates-v2.json?ref=main"
         })
         {
             token.ThrowIfCancellationRequested();
