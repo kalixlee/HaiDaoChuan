@@ -1,18 +1,20 @@
 # 海盗传 · macOS
 
-版本：1.2.0（跨平台试用版） · 著作者：Felix.Lee
+版本：1.2.1（跨平台试用版） · 著作者：Felix.Lee
 
 Mac 版与 Windows、Linux、Android 使用同一传输协议。[其他平台下载和互传说明](https://github.com/kalixlee/HaiDaoChuan/tree/main)。
 
 ## 安装
 
-在“关于本机”中查看处理器，选择 [Apple 芯片（M 系列）版](https://github.com/kalixlee/HaiDaoChuan/releases/download/v1.2.0-preview.1/HaiDaoChuan-macOS-Apple-Silicon-arm64-1.2.0.app.tar.gz) 或 [Intel 版](https://github.com/kalixlee/HaiDaoChuan/releases/download/v1.2.0-preview.1/HaiDaoChuan-macOS-Intel-x64-1.2.0.app.tar.gz)。两种架构都自带 .NET 10 和界面运行库，无需另装 .NET 或开发工具。
+在“关于本机”查看处理器，选择 [Apple 芯片（M 系列）版](https://github.com/kalixlee/HaiDaoChuan/releases/download/v1.2.1-preview.1/HaiDaoChuan-macOS-Apple-Silicon-arm64-1.2.1.app.tar.gz) 或 [Intel 版](https://github.com/kalixlee/HaiDaoChuan/releases/download/v1.2.1-preview.1/HaiDaoChuan-macOS-Intel-x64-1.2.1.app.tar.gz)。两种架构都自带 .NET 10 和界面运行库，无需另装 .NET 或开发工具。
 
 解压后将 `海盗传.app` 拖入“应用程序”。首次启动如系统询问，请允许局域网访问和接收目录访问。交叉构建的试用包未使用 Apple 开发者证书签名、未公证，系统可能阻止打开。正式分发需在 Mac 上签名并公证。
 
 ## 软件更新
 
-从旧版首次升级需手动安装。1.2.0 起点顶部云下载图标检查 GitHub 和局域网，优先取同伴缓存，独立验证签名和文件。确认后等收发和排队结束才调用解压工具并在访达中定位压缩包。将解压出的应用拖入“应用程序”替换旧版。也可为其他平台选择“缓存安装包”。[共享与更新说明](https://github.com/kalixlee/HaiDaoChuan/tree/main#软件更新)。
+1.2.0 用户可点顶部云下载图标，选择“检查更新”安装 1.2.1 双签过渡版，重启后再检查后续更新。1.1.1 及更早版本须手动安装。
+
+更新同时检查 GitHub 和局域网，优先取同伴缓存，独立验证签名和文件。确认后等收发和排队结束才调用解压工具并在访达中定位压缩包。将解压出的应用拖入“应用程序”替换旧版。也可为其他平台选择“缓存安装包”。[共享与更新说明](https://github.com/kalixlee/HaiDaoChuan/tree/main#软件更新)。
 
 ## 收发文件
 
